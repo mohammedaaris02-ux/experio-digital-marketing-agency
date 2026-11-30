@@ -1,0 +1,322 @@
+/* ==========================================================================
+   EXPERIO DESIGN SYSTEM FOUNDATION
+   Brand: Experio
+   Visual Identity: Clean White, Soft Lavender, Electric Blue & Purple, 3D Glass
+   ========================================================================== */
+
+:root {
+  /* Brand Accent Colors */
+  --color-primary-blue: #2563EB;
+  --color-primary-blue-hover: #1D4ED8;
+  --color-secondary-purple: #7C3AED;
+  --color-secondary-purple-hover: #6D28D9;
+
+  /* Background Palette (Strictly Light Theme) */
+  --color-bg-white: #FFFFFF;
+  --color-bg-lavender: #F8F7FF;
+  --color-bg-light-blue: #F0F6FF;
+
+  /* Text Colors */
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-white: #FFFFFF;
+
+  /* Border & Divider Colors */
+  --color-border-subtle: #E2E8F0;
+  --color-border-light: #EEF2F6;
+  --color-border-glass: rgba(255, 255, 255, 0.75);
+  --color-border-accent: rgba(124, 58, 237, 0.15);
+
+  /* Gradients */
+  --gradient-blue-purple: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%);
+  --gradient-blue-purple-hover: linear-gradient(135deg, #1D4ED8 0%, #6D28D9 100%);
+  --gradient-subtle: linear-gradient(135deg, rgba(37, 99, 235, 0.06) 0%, rgba(124, 58, 237, 0.06) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 100%);
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+  --shadow-card: 0 10px 30px -4px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(15, 23, 42, 0.02);
+  --shadow-card-hover: 0 20px 40px -6px rgba(15, 23, 42, 0.1), 0 8px 16px -4px rgba(15, 23, 42, 0.03);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  --shadow-glow: 0 10px 25px -5px rgba(37, 99, 235, 0.25), 0 8px 10px -6px rgba(124, 58, 237, 0.2);
+
+  /* Typography Defaults */
+  --font-heading: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Jost', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Standard Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.15s ease-in-out;
+}
+
+/* Base Body Styling */
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+}
+
+button {
+  font-family: var(--font-heading);
+}
+
+.font-sans, .font-body, .font-jost {
+  font-family: 'Jost', system-ui, -apple-system, sans-serif !important;
+}
+
+/* ==========================================================================
+   REUSABLE UI FOUNDATION CLASSES
+   ========================================================================== */
+
+/* 1. Content Containers */
+.content-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 640px) {
+  .content-container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .content-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+@media (min-width: 1280px) {
+  .content-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* 2. Buttons */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  padding: 0.8125rem 1.75rem;
+  border-radius: 9999px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+/* Primary Button */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  padding: 0.8125rem 1.75rem;
+  border-radius: 9999px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background-color: var(--color-primary-blue);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-blue-hover);
+  box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.45);
+  transform: translateY(-1px);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  padding: 0.8125rem 1.75rem;
+  border-radius: 9999px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: #FFFFFF;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 2px 8px 0 rgba(15, 23, 42, 0.04);
+}
+.btn-secondary:hover {
+  background-color: var(--color-bg-lavender);
+  border-color: var(--color-primary-blue);
+  color: var(--color-primary-blue);
+  transform: translateY(-1px);
+}
+
+/* Gradient Button */
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  padding: 0.8125rem 1.75rem;
+  border-radius: 9999px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
+  background-image: var(--gradient-blue-purple);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-glow);
+}
+.btn-gradient:hover {
+  background-image: var(--gradient-blue-purple-hover);
+  box-shadow: 0 14px 30px -4px rgba(37, 99, 235, 0.4), 0 10px 14px -5px rgba(124, 58, 237, 0.35);
+  transform: translateY(-1px);
+}
+
+/* 3. Section Headings & Small Labels */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secondary-purple);
+  background-color: rgba(124, 58, 237, 0.08);
+  border: 1px solid var(--color-border-accent);
+}
+
+.section-heading {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  font-size: clamp(2rem, 4vw + 0.5rem, 3.25rem);
+}
+
+.section-subheading {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.25vw + 0.5rem, 1.25rem);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  max-width: 42rem;
+}
+
+/* 4. Cards & Glass Effects */
+.card-base {
+  background-color: var(--color-bg-white);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-smooth);
+}
+.card-base:hover {
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.2);
+}
+
+/* 3D Glossy Glass Card */
+.card-glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.55) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border-glass);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-glass);
+  transition: var(--transition-smooth);
+}
+.card-glass:hover {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.65) 100%);
+  box-shadow: 0 16px 36px 0 rgba(31, 38, 135, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05);
+}
+
+/* Glass pill / badge */
+.glass-pill {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 9999px;
+  box-shadow: 0 2px 10px 0 rgba(31, 38, 135, 0.05);
+}
+
+/* 5. Rounded Corners Utilities */
+.rounded-experio-sm { border-radius: 0.75rem; }
+.rounded-experio-md { border-radius: 1rem; }
+.rounded-experio-lg { border-radius: 1.5rem; }
+.rounded-experio-xl { border-radius: 2rem; }
+.rounded-experio-full { border-radius: 9999px; }
+
+/* 6. Subtle Shadows Utilities */
+.shadow-experio-subtle { box-shadow: var(--shadow-subtle); }
+.shadow-experio-card { box-shadow: var(--shadow-card); }
+.shadow-experio-hover { box-shadow: var(--shadow-card-hover); }
+.shadow-experio-glass { box-shadow: var(--shadow-glass); }
+.shadow-experio-glow { box-shadow: var(--shadow-glow); }
+
+/* 7. Hover Transitions Utilities */
+.transition-experio { transition: var(--transition-smooth); }
+.hover-lift {
+  transition: var(--transition-smooth);
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+/* 8. Gradient Text Utility */
+.gradient-text {
+  background-image: var(--gradient-blue-purple);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
