@@ -71,12 +71,22 @@ export default function Header({ _onOpenQuote, activePage }) {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Manage body scroll on mobile menu toggle
+  // Manage body scroll and Escape key on mobile menu toggle
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = 'unset'
+    if (!mobileMenuOpen) {
+      document.body.style.overflow = ''
+      return
+    }
+    document.body.style.overflow = 'hidden'
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [mobileMenuOpen])
 
@@ -111,7 +121,7 @@ export default function Header({ _onOpenQuote, activePage }) {
           isScrolled ? 'pt-2.5 sm:pt-3' : 'pt-3 sm:pt-4.5'
         }`}
       >
-        <div className="content-container">
+        <div className="content-container relative z-50">
           <nav
             className={`pointer-events-auto relative flex items-center justify-between px-5 sm:px-7 rounded-2xl sm:rounded-[22px] bg-[#101B35] border border-[#263754] transition-all duration-300 ${
               isScrolled
@@ -166,69 +176,111 @@ export default function Header({ _onOpenQuote, activePage }) {
               </button>
             </div>
 
-            {/* Mobile Hamburger Button */}
+            {/* Mobile & Tablet Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="lg:hidden p-2 rounded-xl text-white/90 hover:text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition-colors cursor-pointer"
+              className="lg:hidden relative w-11 h-11 flex items-center justify-center rounded-xl text-white/90 hover:text-white hover:bg-[#263B60]/80 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 transition-all duration-200 motion-reduce:transition-none cursor-pointer"
               aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
               aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-navigation-menu"
             >
-              {mobileMenuOpen ? (
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              ) : (
-                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              )}
+              <span className="relative w-5 h-4 flex items-center justify-center" aria-hidden="true">
+                <span
+                  className={`absolute w-5 h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    mobileMenuOpen ? 'translate-y-0 rotate-45' : '-translate-y-[6px] rotate-0'
+                  }`}
+                />
+                <span
+                  className={`absolute w-5 h-[2px] rounded-full bg-current transition-all duration-200 ease-in-out motion-reduce:transition-none ${
+                    mobileMenuOpen ? 'opacity-0 scale-x-0' : 'opacity-100 scale-x-100'
+                  }`}
+                />
+                <span
+                  className={`absolute w-5 h-[2px] rounded-full bg-current transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    mobileMenuOpen ? 'translate-y-0 -rotate-45' : 'translate-y-[6px] rotate-0'
+                  }`}
+                />
+              </span>
             </button>
           </nav>
         </div>
 
         {/* ====================================================================
-            MOBILE DRAWER MENU (Clean 5 Direct Links + WhatsApp Button)
+            MOBILE & TABLET BACKDROP OVERLAY
             ==================================================================== */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden fixed inset-x-4 top-[72px] sm:top-[80px] z-50 p-5 rounded-2xl sm:rounded-[20px] bg-[#101B35] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.7)] border border-[#263754] max-h-[82vh] overflow-y-auto animate-in fade-in slide-in-from-top-3 duration-200 pointer-events-auto">
-            <div className="flex flex-col gap-2 font-heading">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`group/link relative flex items-center justify-between text-base font-semibold font-heading py-3 px-4 rounded-xl transition-all duration-200 cursor-pointer ${
-                    link.active
-                      ? 'bg-[#263B60] text-white border border-[#38527D] shadow-[0_2px_8px_rgba(0,0,0,0.25)]'
-                      : 'text-slate-200 hover:text-white hover:bg-[#263B60] hover:border-[#38527D]/50 border border-transparent'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {link.active && (
-                    <span className="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.9)]" />
-                  )}
-                </a>
-              ))}
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className={`lg:hidden fixed inset-0 z-40 bg-slate-950/55 backdrop-blur-[3px] transition-opacity duration-300 ease-out motion-reduce:transition-none ${
+            mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
+          aria-hidden="true"
+        />
 
-              {/* Mobile WhatsApp Enquiry CTA Button */}
-              <div className="pt-3 mt-2 border-t border-[#263754]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false)
-                    handleWhatsAppEnquiry()
-                  }}
-                  className="w-full flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-base font-semibold font-heading text-white bg-[#25D366] hover:bg-[#20BA5A] shadow-[0_4px_16px_0_rgba(37,211,102,0.35)] transition-all cursor-pointer"
-                  aria-label="WhatsApp Enquiry"
+        {/* ====================================================================
+            MOBILE & TABLET NAVIGATION PANEL (5 Direct Links + WhatsApp CTA)
+            ==================================================================== */}
+        <div
+          id="mobile-navigation-menu"
+          aria-hidden={!mobileMenuOpen}
+          className={`lg:hidden fixed inset-x-4 sm:left-auto sm:right-6 md:right-8 sm:w-[360px] top-[92px] sm:top-[96px] z-50 p-4 sm:p-5 rounded-2xl sm:rounded-[22px] bg-[#101B35]/95 backdrop-blur-xl shadow-[0_24px_60px_-12px_rgba(2,6,23,0.75)] border border-[#263754] max-h-[calc(100vh-112px)] overflow-y-auto origin-top sm:origin-top-right transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            mobileMenuOpen
+              ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto visible'
+              : 'opacity-0 -translate-y-3 scale-[0.97] pointer-events-none invisible'
+          }`}
+        >
+          <div className="flex flex-col gap-1.5 font-heading">
+            <div className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-400 select-none">
+              Menu
+            </div>
+
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`group/link flex items-center justify-between min-h-[48px] text-[15px] font-heading tracking-tight py-3 px-4 rounded-xl transition-all duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer ${
+                  link.active
+                    ? 'bg-[#263B60] text-white font-semibold border border-[#38527D]/80 shadow-[0_2px_10px_rgba(0,0,0,0.25)]'
+                    : 'text-slate-200 font-medium hover:text-white hover:bg-[#1B2C4D] border border-transparent hover:border-[#2D436B]/60'
+                }`}
+              >
+                <span>{link.name}</span>
+                <svg
+                  className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${
+                    link.active
+                      ? 'text-blue-300 translate-x-0'
+                      : 'text-slate-400/70 group-hover/link:text-white group-hover/link:translate-x-0.5'
+                  }`}
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
                 >
-                  {WhatsAppIcon}
-                  <span>WhatsApp Enquiry</span>
-                </button>
-              </div>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            ))}
+
+            {/* Mobile & Tablet WhatsApp Enquiry CTA Button */}
+            <div className="pt-3.5 mt-2 border-t border-[#263754]">
+              <button
+                type="button"
+                tabIndex={mobileMenuOpen ? 0 : -1}
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  handleWhatsAppEnquiry()
+                }}
+                className="w-full min-h-[48px] flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full text-[15px] font-semibold font-heading text-white bg-[#25D366] hover:bg-[#20BA5A] active:scale-[0.99] shadow-[0_4px_16px_0_rgba(37,211,102,0.35)] transition-all duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] cursor-pointer"
+                aria-label="WhatsApp Enquiry"
+              >
+                {WhatsAppIcon}
+                <span>WhatsApp Enquiry</span>
+              </button>
             </div>
           </div>
-        )}
+        </div>
       </header>
 
       {/* Structural layout spacer to preserve exact document flow and prevent content overlap */}
