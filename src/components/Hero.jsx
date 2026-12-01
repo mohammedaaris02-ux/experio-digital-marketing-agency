@@ -48,7 +48,7 @@ export default function Hero({ onExploreServices, onContactUs }) {
           {/* ====================================================================
               LEFT COLUMN: HERO CONTENT (52% on Desktop)
               ==================================================================== */}
-          <div className="w-full lg:w-[52%] max-w-[620px] lg:max-w-none flex flex-col items-start text-left z-10">
+          <div className="w-full lg:w-[52%] max-w-[620px] lg:max-w-none flex flex-col items-center text-center sm:items-start sm:text-left z-10">
             {/* 1. Small Pill Badge */}
             <div className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50/90 border border-blue-200/80 text-blue-600 text-xs sm:text-[13px] font-semibold tracking-wide shadow-sm hover:shadow hover:bg-blue-100/60 transition-all select-none mb-5 sm:mb-6">
               <svg className="w-4 h-4 text-blue-600 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -88,12 +88,12 @@ export default function Hero({ onExploreServices, onContactUs }) {
             </h1>
 
             {/* 3. Description Copy */}
-            <p className="text-slate-600 text-base sm:text-lg lg:text-[18px] leading-[1.68] max-w-[490px] font-normal mb-8 sm:mb-9">
+            <p className="text-slate-600 text-base sm:text-lg lg:text-[18px] leading-[1.68] max-w-[490px] mx-auto sm:mx-0 font-normal mb-8 sm:mb-9">
               We craft data-driven digital marketing strategies to boost your brand, attract more customers and drive real growth.
             </p>
 
             {/* 4. Action CTAs with Advanced Hover Lift & Arrow Motion */}
-            <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-10 sm:mb-12 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-5 mb-10 sm:mb-12 w-full sm:w-auto">
               {/* Primary CTA */}
               <button
                 type="button"
@@ -133,10 +133,10 @@ export default function Hero({ onExploreServices, onContactUs }) {
 
             {/* 5. Statistics Showcase with Hover Reaction */}
             <div className="w-full pt-5 sm:pt-6 border-t border-slate-200/80">
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-start gap-6 sm:gap-8 lg:gap-10">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-nowrap sm:items-center sm:justify-start sm:gap-8 lg:gap-10">
                 {stats.map((item, index) => (
                   <React.Fragment key={item.label}>
-                    <div className="group/stat flex items-center gap-3 cursor-default transition-transform hover:-translate-y-0.5 duration-200">
+                    <div className="group/stat flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-3 cursor-default transition-transform hover:-translate-y-0.5 duration-200">
                       {/* Icon */}
                       <div className="shrink-0 p-1">
                         {item.icon}
